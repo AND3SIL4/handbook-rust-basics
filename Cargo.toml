@@ -1,0 +1,19 @@
+[package]
+name = "manual_rust"
+version = "0.1.0"
+edition = "2024"
+description = "Manual práctico para aprender Rust: notas, ejemplos ejecutables y tests."
+
+# Este paquete es a la vez la raíz de un *workspace*.
+# `utilidades` es un segundo crate (una librería) que vive dentro del mismo workspace.
+# Ver capitulos/13-modulos-crates-workspaces.md
+[workspace]
+members = ["utilidades"]
+
+[dependencies]
+
+# Dependencia local por ruta: así se usa un crate del propio workspace.
+# Va en [dev-dependencies] porque solo la usan los ejemplos y los tests
+# (en una dependencia normal iría en [dependencies]).
+[dev-dependencies]
+utilidades = { path = "utilidades" }
